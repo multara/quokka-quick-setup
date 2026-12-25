@@ -1,0 +1,867 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T08:21:56+00:00\n"
+"Project-Id-Version: Quokka — Quick Setup & Cleanup 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quokka-quick-setup\n"
+"X-Domain: quokka-setup\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: quokka-setup.php:3
+msgid "Quokka — Quick Setup & Cleanup"
+msgstr ""
+
+#. Description of the plugin
+#: quokka-setup.php:4
+msgid "Set up WordPress with editable presets and opt-in tools for URLs, performance, cleanup, and everyday editing."
+msgstr ""
+
+#: includes/class-adminpage.php:43
+#: includes/class-adminpage.php:44
+#: templates/admin.php:15
+msgid "Quokka Setup"
+msgstr ""
+
+#: includes/class-adminpage.php:74
+msgid "You do not have permission to manage Quokka settings."
+msgstr ""
+
+#: includes/class-adminpage.php:93
+msgid "Submit the form using POST to continue."
+msgstr ""
+
+#: includes/class-adminpage.php:98
+msgid "The form could not be verified. Reload the page and try again."
+msgstr ""
+
+#: includes/class-adminpage.php:132
+msgid "The submitted settings could not be verified. Reload this page and try again."
+msgstr ""
+
+#: includes/class-adminsections.php:37
+msgid "Quick Setup"
+msgstr ""
+
+#: includes/class-adminsections.php:38
+msgid "Overview"
+msgstr ""
+
+#: includes/class-adminsections.php:39
+#: includes/class-quicksetup.php:44
+msgid "URLs"
+msgstr ""
+
+#: includes/class-adminsections.php:40
+#: includes/class-quicksetup.php:48
+msgid "Performance"
+msgstr ""
+
+#: includes/class-adminsections.php:41
+#: includes/class-quicksetup.php:52
+msgid "Cleanup"
+msgstr ""
+
+#: includes/class-adminsections.php:42
+#: includes/class-generalsettings.php:28
+#: includes/class-quicksetup.php:56
+msgid "General Settings"
+msgstr ""
+
+#: includes/class-adminsections.php:43
+#: includes/class-quicksetup.php:69
+msgid "Utilities"
+msgstr ""
+
+#: includes/class-adminsections.php:124
+#: includes/class-adminsections.php:131
+msgid "Remove Quokka settings on deletion"
+msgstr ""
+
+#: includes/class-adminsections.php:125
+msgid "Remove saved Quokka settings for this site when you delete the plugin."
+msgstr ""
+
+#: includes/class-adminsections.php:126
+msgid "Deleting the plugin with this setting enabled permanently removes its saved settings for this site."
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:31
+msgid "Remove the generator meta tag"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:32
+msgid "Remove the RSD discovery link"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:33
+msgid "Remove the shortlink tag"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:34
+msgid "Remove the REST API discovery tag"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:35
+msgid "Remove registered legacy manifest and relation links"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:50
+msgid "Clean HTML Head"
+msgstr ""
+
+#: includes/class-cleanhtmlhead.php:51
+msgid "Choose which tags to remove from the HTML head. REST routes and HTTP discovery headers stay available."
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:34
+msgid "Dashboard Cleanup"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:35
+msgid "Hide selected WordPress widgets on this site’s dashboard without changing personal Screen Options."
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:37
+msgid "Hide Site Health Status"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:38
+msgid "Hide At a Glance"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:39
+msgid "Hide Activity"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:40
+msgid "Hide Quick Draft"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:41
+msgid "Hide WordPress Events and News"
+msgstr ""
+
+#: includes/class-dashboardcleanup.php:42
+msgid "Hide the welcome panel"
+msgstr ""
+
+#: includes/class-democontentcleanup.php:29
+msgid "Demo Content Cleanup"
+msgstr ""
+
+#: includes/class-democontentcleanup.php:30
+msgid "Review likely WordPress sample content. Select the items you want to move to the Trash."
+msgstr ""
+
+#: includes/class-democontentcleanup.php:110
+#: includes/class-democontentcleanup.php:133
+msgid "You do not have permission to clean up demo content."
+msgstr ""
+
+#: includes/class-democontentcleanup.php:137
+msgid "Select the items to trash and confirm your choice."
+msgstr ""
+
+#: includes/class-democontentcleanup.php:141
+msgid "The WordPress Trash is disabled."
+msgstr ""
+
+#: includes/class-democontentcleanup.php:146
+msgid "The item selection is invalid."
+msgstr ""
+
+#: includes/class-disablecomments.php:24
+msgid "Disable Comments"
+msgstr ""
+
+#: includes/class-disablecomments.php:25
+msgid "Close new comments on WordPress content. Existing discussions stay visible and can still be moderated."
+msgstr ""
+
+#: includes/class-disablecomments.php:26
+msgid "Readers can see previous replies but cannot add to discussions. Pingbacks and trackbacks have a separate switch."
+msgstr ""
+
+#: includes/class-disablecomments.php:69
+msgid "Comments are closed on this site."
+msgstr ""
+
+#: includes/class-disabledashicons.php:24
+msgid "Disable Frontend Dashicons"
+msgstr ""
+
+#: includes/class-disabledashicons.php:25
+msgid "Remove the standalone Dashicons stylesheet for signed-out visitors when queued styles do not depend on it."
+msgstr ""
+
+#: includes/class-disabledashicons.php:26
+msgid "A theme or plugin that uses Dashicons without declaring a stylesheet dependency may display missing icons."
+msgstr ""
+
+#: includes/class-disableemojiscripts.php:24
+msgid "Disable Emoji Scripts"
+msgstr ""
+
+#: includes/class-disableemojiscripts.php:25
+msgid "Skip the WordPress emoji compatibility scripts and styles. Unicode emoji still render with the device fonts."
+msgstr ""
+
+#: includes/class-disablegravatar.php:24
+msgid "Disable Gravatar"
+msgstr ""
+
+#: includes/class-disablegravatar.php:25
+msgid "Use a transparent, local placeholder for WordPress avatars that would use Gravatar. Other avatar providers can still supply an image."
+msgstr ""
+
+#: includes/class-disableoembed.php:26
+msgid "Disable oEmbed"
+msgstr ""
+
+#: includes/class-disableoembed.php:27
+msgid "Remove WordPress oEmbed discovery tags. Existing embed rendering and the REST API remain available."
+msgstr ""
+
+#: includes/class-disableoembed.php:28
+msgid "Other sites may stop discovering new embeds. Removing the host script can affect automatic sizing and link handling in existing WordPress embeds."
+msgstr ""
+
+#: includes/class-disableoembed.php:31
+msgid "Also remove the embed host script"
+msgstr ""
+
+#: includes/class-disablepingbacks.php:24
+msgid "Disable Pingbacks"
+msgstr ""
+
+#: includes/class-disablepingbacks.php:25
+msgid "Stop sending and accepting WordPress pingbacks and trackbacks. Existing entries stay in the database."
+msgstr ""
+
+#: includes/class-disablepingbacks.php:63
+msgid "Pingbacks and trackbacks are closed on this site."
+msgstr ""
+
+#: includes/class-disablepingbacks.php:72
+msgid "Trackbacks are closed on this site."
+msgstr ""
+
+#: includes/class-disablerss.php:24
+msgid "Disable RSS"
+msgstr ""
+
+#: includes/class-disablerss.php:25
+msgid "Return HTTP 410 Gone for WordPress RSS, RDF and Atom feeds, including comment feeds."
+msgstr ""
+
+#: includes/class-disablerss.php:26
+msgid "Feed readers and services that subscribe to these feeds will stop receiving updates."
+msgstr ""
+
+#: includes/class-disablerss.php:45
+msgid "This feed is no longer available."
+msgstr ""
+
+#: includes/class-disablexmlrpc.php:24
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: includes/class-disablexmlrpc.php:25
+msgid "Disable authentication and remove WordPress and plugin methods from the standard XML-RPC dispatcher."
+msgstr ""
+
+#: includes/class-disablexmlrpc.php:26
+msgid "Jetpack and external publishing clients may stop working. The xmlrpc.php endpoint can still respond with protocol or error messages."
+msgstr ""
+
+#: includes/class-duplicatecontent.php:26
+msgid "Duplicate Content"
+msgstr ""
+
+#: includes/class-duplicatecontent.php:27
+msgid "Use Duplicate as draft in the Posts or Pages list to copy content, permitted fields, taxonomy terms and the featured image."
+msgstr ""
+
+#: includes/class-duplicatecontent.php:75
+msgid "Duplicate as draft"
+msgstr ""
+
+#: includes/class-duplicatecontent.php:89
+msgid "Choose a valid post or page to duplicate."
+msgstr ""
+
+#: includes/class-duplicatecontent.php:117
+msgid "Draft copy created."
+msgstr ""
+
+#: includes/class-duplicatecontent.php:119
+msgid "The draft copy could not be completed. Check the draft list before trying again."
+msgstr ""
+
+#: includes/class-duplicatecontent.php:133
+msgid "You do not have permission to duplicate this post or page."
+msgstr ""
+
+#. translators: %s: Original post or page title.
+#: includes/class-duplicatecontent.php:144
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: includes/class-duplicatecontent.php:166
+msgid "Some details could not be copied to the new draft."
+msgstr ""
+
+#: includes/class-generalsettings.php:29
+msgid "Edit the site identity, timezone, date and time formats, and installed site language."
+msgstr ""
+
+#: includes/class-generalsettings.php:66
+#: includes/class-generalsettings.php:92
+#: includes/class-quicksetupadmin.php:148
+msgid "You do not have permission to change site settings."
+msgstr ""
+
+#: includes/class-generalsettings.php:98
+msgid "Fill in the site settings using the available choices."
+msgstr ""
+
+#: includes/class-generalsettings.php:109
+#: includes/class-generalsettings.php:112
+msgid "Select a valid timezone."
+msgstr ""
+
+#: includes/class-generalsettings.php:116
+msgid "Enter valid date and time formats."
+msgstr ""
+
+#: includes/class-generalsettings.php:120
+msgid "Select a language installed on this site."
+msgstr ""
+
+#: includes/class-generalsettings.php:132
+#: templates/general-settings.php:28
+msgid "Some settings could not be saved. Review the current values before trying again."
+msgstr ""
+
+#: includes/class-imageuploadlimit.php:26
+msgid "Image Upload Limit"
+msgstr ""
+
+#: includes/class-imageuploadlimit.php:27
+msgid "Resize new JPEG, static PNG and static WebP uploads to a maximum width while keeping their proportions. Existing files, animations and other formats are kept as they are."
+msgstr ""
+
+#: includes/class-imageuploadlimit.php:30
+msgid "Maximum width in pixels"
+msgstr ""
+
+#: includes/class-imageuploadlimit.php:140
+msgid "This upload could not be resized to the configured maximum width."
+msgstr ""
+
+#: includes/class-limitpostrevisions.php:28
+msgid "Limit Post Revisions"
+msgstr ""
+
+#: includes/class-limitpostrevisions.php:29
+msgid "Keep a set number of new revisions per post or page."
+msgstr ""
+
+#: includes/class-limitpostrevisions.php:30
+msgid "The limit applies to revisions created after you enable this option or change the number. Set it to 0 to stop saving regular revisions. WordPress may hide revision history in the editor while the limit is 0."
+msgstr ""
+
+#: includes/class-limitpostrevisions.php:33
+msgid "New revisions to keep per post"
+msgstr ""
+
+#: includes/class-mediafilenametransliteration.php:24
+msgid "Media Filename Transliteration"
+msgstr ""
+
+#: includes/class-mediafilenametransliteration.php:25
+msgid "Convert Cyrillic filenames to Latin characters on new media uploads. The file extension and existing media URLs are preserved."
+msgstr ""
+
+#: includes/class-permalinkstructure.php:26
+msgid "Permalink Structure"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:27
+msgid "Preview and apply one of the standard WordPress permalink structures."
+msgstr ""
+
+#: includes/class-permalinkstructure.php:28
+msgid "Changing the structure can break existing links and affect search indexing. Review the preview and confirm before applying."
+msgstr ""
+
+#: includes/class-permalinkstructure.php:60
+msgid "Plain"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:61
+msgid "Day and name"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:62
+msgid "Month and name"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:64
+msgid "Numeric"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:65
+msgid "Post name"
+msgstr ""
+
+#: includes/class-permalinkstructure.php:91
+msgid "You do not have permission to change permalinks."
+msgstr ""
+
+#: includes/class-presetregistry.php:38
+msgid "Blog"
+msgstr ""
+
+#: includes/class-presetregistry.php:39
+msgid "Business Website"
+msgstr ""
+
+#: includes/class-presetregistry.php:40
+msgid "Portfolio"
+msgstr ""
+
+#: includes/class-presetregistry.php:41
+msgid "Custom"
+msgstr ""
+
+#: includes/class-quicksetup.php:59
+msgid "Site Title"
+msgstr ""
+
+#: includes/class-quicksetup.php:63
+#: templates/general-settings.php:16
+msgid "Tagline"
+msgstr ""
+
+#: includes/class-quicksetup.php:225
+msgid "Dashboard Cleanup must be enabled to change its widget settings."
+msgstr ""
+
+#: includes/class-quicksetup.php:251
+msgid "This setting changed after review. Review its current value before trying again."
+msgstr ""
+
+#: includes/class-quicksetup.php:259
+msgid "The original value could not be saved for rollback."
+msgstr ""
+
+#: includes/class-quicksetup.php:273
+msgid "WordPress did not save the requested value."
+msgstr ""
+
+#: includes/class-quicksetup.php:280
+msgid "The submitted configuration could not be verified. Review the settings and try again."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:48
+msgid "This review is unavailable. Start a new review to continue."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:62
+msgid "Select a website type and try again."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:72
+msgid "The submitted configuration is invalid."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:89
+msgid "The review could not be saved. Try again."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:111
+msgid "Confirm the listed settings before applying them."
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:137
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:137
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-quicksetupadmin.php:140
+msgid "(empty)"
+msgstr ""
+
+#: includes/class-removecategorybase.php:33
+msgid "Remove Category Base"
+msgstr ""
+
+#: includes/class-removecategorybase.php:34
+msgid "Shorten category archive URLs while keeping their hierarchy and pagination."
+msgstr ""
+
+#: includes/class-removecategorybase.php:35
+msgid "Requires pretty permalinks. Categories that overlap with a page, post or reserved route keep their original URLs."
+msgstr ""
+
+#. translators: %s: Active SEO plugin managing category URLs.
+#: includes/class-removecategorybase.php:259
+#, php-format
+msgid "%s is already removing the category base. Quokka leaves category routing to that plugin."
+msgstr ""
+
+#: includes/class-removecategorybase.php:265
+msgid "Switch to a non-Plain permalink structure before enabling shortened category URLs."
+msgstr ""
+
+#. translators: %s: Sample category paths conflicting with existing routes.
+#: includes/class-removecategorybase.php:292
+#, php-format
+msgid "Detected occupied paths: %s. These categories keep their base."
+msgstr ""
+
+#: includes/class-settingsrepository.php:81
+msgid "The settings contain an invalid value."
+msgstr ""
+
+#: includes/class-settingsrepository.php:127
+msgid "These settings use an unsupported format."
+msgstr ""
+
+#: includes/class-settingsrepository.php:160
+msgid "The settings could not be saved."
+msgstr ""
+
+#: includes/class-slugtransliteration.php:24
+msgid "Slug Transliteration"
+msgstr ""
+
+#: includes/class-slugtransliteration.php:25
+msgid "Convert automatically generated Cyrillic slugs to Latin characters for posts, pages, compatible post types, categories and tags."
+msgstr ""
+
+#: includes/class-slugtransliteration.php:26
+msgid "Existing URLs and manually entered slugs are preserved."
+msgstr ""
+
+#: templates/admin.php:16
+msgid "Quokka settings sections"
+msgstr ""
+
+#: templates/admin.php:32
+msgid "No settings are available in this section yet."
+msgstr ""
+
+#: templates/admin.php:48
+msgid "Save changes"
+msgstr ""
+
+#: templates/admin.php:49
+msgid "Unsaved changes"
+msgstr ""
+
+#: templates/card.php:46
+msgid "Plugin conflict"
+msgstr ""
+
+#: templates/demo-content-cleanup.php:15
+msgid "Review demo content"
+msgstr ""
+
+#: templates/demo-content-cleanup.php:17
+msgid "The selected items were moved to the Trash."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:19
+msgid "Some selected items could not be moved. Review the current candidates. Select the demo comment along with its post if both are still present."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:21
+msgid "Select eligible items and confirm the move to Trash."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:24
+msgid "The WordPress Trash is disabled. Demo cleanup is unavailable."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:26
+msgid "No matching demo content was found."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:28
+msgid "Preview each item before selecting it. A demo post with an approved demo comment can be trashed only when its comment has also been selected and moved."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:37
+msgid "Comment"
+msgstr ""
+
+#: templates/demo-content-cleanup.php:48
+msgid "Open item"
+msgstr ""
+
+#: templates/demo-content-cleanup.php:55
+msgid "I have reviewed the selected items and want to move them to the Trash."
+msgstr ""
+
+#: templates/demo-content-cleanup.php:57
+msgid "Move selected items to Trash"
+msgstr ""
+
+#: templates/general-settings.php:15
+msgid "Site title"
+msgstr ""
+
+#: templates/general-settings.php:17
+msgid "Date format"
+msgstr ""
+
+#: templates/general-settings.php:18
+msgid "Time format"
+msgstr ""
+
+#: templates/general-settings.php:22
+msgid "Site settings"
+msgstr ""
+
+#: templates/general-settings.php:24
+msgid "Site settings saved."
+msgstr ""
+
+#: templates/general-settings.php:26
+msgid "Use a valid timezone, date and time formats, and an installed language. The submitted settings were not saved."
+msgstr ""
+
+#: templates/general-settings.php:41
+msgid "Timezone"
+msgstr ""
+
+#: templates/general-settings.php:47
+msgid "Site language"
+msgstr ""
+
+#: templates/general-settings.php:61
+msgid "Save site settings"
+msgstr ""
+
+#: templates/overview.php:16
+msgid "Active modules"
+msgstr ""
+
+#: templates/overview.php:20
+msgid "Version"
+msgstr ""
+
+#: templates/overview.php:25
+msgid "Active features"
+msgstr ""
+
+#: templates/overview.php:33
+msgid "No modules are active."
+msgstr ""
+
+#: templates/overview.php:35
+msgid "Go to Quick Setup"
+msgstr ""
+
+#: templates/permalink-structure.php:15
+msgid "Preview and apply permalinks"
+msgstr ""
+
+#: templates/permalink-structure.php:17
+msgid "The selected permalink structure is active."
+msgstr ""
+
+#: templates/permalink-structure.php:19
+msgid "The change was not applied. Select a structure and confirm the change before trying again."
+msgstr ""
+
+#: templates/permalink-structure.php:25
+msgid "Permalink structure"
+msgstr ""
+
+#: templates/permalink-structure.php:27
+msgid "Choose a structure"
+msgstr ""
+
+#. translators: %s: Name of the current permalink structure.
+#: templates/permalink-structure.php:36
+#, php-format
+msgid "%s (current)"
+msgstr ""
+
+#: templates/permalink-structure.php:48
+msgid "See sample URLs"
+msgstr ""
+
+#: templates/permalink-structure.php:57
+msgid "I understand that existing URLs and search indexing may be affected."
+msgstr ""
+
+#: templates/permalink-structure.php:60
+msgid "Apply permalink structure"
+msgstr ""
+
+#. translators: %s: Current setting value.
+#: templates/quick-setup-field.php:32
+#, php-format
+msgid "Current: %s"
+msgstr ""
+
+#. translators: %s: Recommended setting value.
+#: templates/quick-setup-field.php:42
+#, php-format
+msgid "Recommended: %s"
+msgstr ""
+
+#: templates/quick-setup-field.php:52
+msgid "Keep current setting"
+msgstr ""
+
+#: templates/quick-setup-field.php:53
+msgid "Enable"
+msgstr ""
+
+#: templates/quick-setup-field.php:54
+msgid "Disable"
+msgstr ""
+
+#. translators: %s: Name of the setting to apply.
+#: templates/quick-setup-field.php:63
+#, php-format
+msgid "Apply %s"
+msgstr ""
+
+#: templates/quick-setup-results.php:18
+msgid "Setup results"
+msgstr ""
+
+#: templates/quick-setup-results.php:22
+msgid "Some settings could not be applied."
+msgstr ""
+
+#: templates/quick-setup-results.php:24
+msgid "No changes were applied. Review the errors below."
+msgstr ""
+
+#: templates/quick-setup-results.php:28
+msgid "No changes were needed."
+msgstr ""
+
+#. translators: %s: Reason a setting could not be applied.
+#: templates/quick-setup-results.php:39
+#, php-format
+msgid "Failed: %s"
+msgstr ""
+
+#: templates/quick-setup-results.php:44
+msgid "Applied"
+msgstr ""
+
+#: templates/quick-setup-results.php:46
+msgid "Already set"
+msgstr ""
+
+#: templates/quick-setup.php:15
+#: templates/quick-setup.php:35
+msgid "Select website type"
+msgstr ""
+
+#: templates/quick-setup.php:16
+msgid "Review configuration"
+msgstr ""
+
+#: templates/quick-setup.php:17
+msgid "Apply settings"
+msgstr ""
+
+#: templates/quick-setup.php:20
+msgid "Quick Setup progress"
+msgstr ""
+
+#: templates/quick-setup.php:41
+msgid "Continue"
+msgstr ""
+
+#. translators: %s: Localized website type.
+#: templates/quick-setup.php:49
+#, php-format
+msgid "Website type: %s"
+msgstr ""
+
+#: templates/quick-setup.php:54
+msgid "Choose which settings to apply and edit their values. Unselected settings keep their current values."
+msgstr ""
+
+#: templates/quick-setup.php:66
+msgid "Safe settings"
+msgstr ""
+
+#: templates/quick-setup.php:79
+msgid "Dashboard widgets"
+msgstr ""
+
+#: templates/quick-setup.php:80
+msgid "Choose which widgets to hide when Dashboard Cleanup is enabled."
+msgstr ""
+
+#: templates/quick-setup.php:89
+msgid "Potentially disruptive settings"
+msgstr ""
+
+#: templates/quick-setup.php:98
+msgid "Review selected changes"
+msgstr ""
+
+#: templates/quick-setup.php:99
+msgid "Change website type"
+msgstr ""
+
+#: templates/quick-setup.php:106
+msgid "Run Quick Setup again"
+msgstr ""
+
+#: templates/quick-setup.php:109
+msgid "Confirm settings"
+msgstr ""
+
+#: templates/quick-setup.php:111
+msgid "No settings selected."
+msgstr ""
+
+#: templates/quick-setup.php:115
+msgid "Setting"
+msgstr ""
+
+#: templates/quick-setup.php:116
+msgid "Current value"
+msgstr ""
+
+#: templates/quick-setup.php:117
+msgid "Selected value"
+msgstr ""
+
+#: templates/quick-setup.php:139
+msgid "I confirm the listed settings."
+msgstr ""
+
+#: templates/quick-setup.php:140
+msgid "Apply selected settings"
+msgstr ""
+
+#: templates/quick-setup.php:152
+msgid "Back to configuration"
+msgstr ""
