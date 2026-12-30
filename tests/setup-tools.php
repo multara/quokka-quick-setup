@@ -130,11 +130,16 @@ function quokka_setup_test_tools( SettingsRepository $settings ): void {
 			quokka_setup_test_tools_check( is_int( $thumbnail ), 'native sideload creates the resized attachment' );
 			$attachments[] = $thumbnail;
 			$dimensions    = wp_get_attachment_metadata( $thumbnail );
-			quokka_setup_test_tools_check( 120 === $dimensions['width'] && 60 === $dimensions['height'], 'JPEG resized proportionally before metadata generation' );
+			quokka_setup_test_tools_check( 120 === $dimensions['width'] && 60 === $dimensions['height'], 'WordPress generates proportional metadata for the scaled JPEG' );
+			$original = wp_get_original_image_path( $thumbnail );
+			quokka_setup_test_tools_check( get_attached_file( $thumbnail ) !== $original && 320 === wp_getimagesize( $original )[0], 'original JPEG remains full size at a separate path' );
 			quokka_setup_test_tools_check( 320 === wp_getimagesize( get_attached_file( $before ) )[0], 'earlier media file remains unchanged' );
 
-			foreach ( array( array( 'png', false, 120 ), array( 'png', true, 320 ), array( 'gif', false, 320 ) ) as list( $format, $animated, $expected ) ) {
-				$test_image = quokka_setup_test_tools_upload( $format, $animated );
+			foreach ( array( array( 'png', false ), array( 'png', true ), array( 'gif', false ) ) as list( $format, $animated ) ) {
+				$threshold_calls = did_filter( 'big_image_size_threshold' );
+				$test_image      = quokka_setup_test_tools_upload( $format, $animated );
+				// Older WordPress versions skip the threshold filter for PNG.
+				$expected = 'png' === $format && ! $animated && $threshold_calls < did_filter( 'big_image_size_threshold' ) ? 120 : 320;
 				quokka_setup_test_tools_check( is_int( $test_image ) && wp_getimagesize( get_attached_file( $test_image ) )[0] === $expected, 'correct width for ' . ( $animated ? 'APNG' : $format ) );
 				$attachments[] = $test_image;
 			}

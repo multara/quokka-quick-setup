@@ -250,14 +250,12 @@ validated repository and their own authorized UI.
   registered REST metadata by default. Use
   `quokka_setup_duplicate_meta_keys` to adjust the allowlist. Edit locks,
   old slugs, revisions and discussion threads are outside the copy.
-- **Image Upload Limit** resizes new JPEG, static PNG and static WebP images
-  through the WordPress image editor before attachment metadata is generated.
-  It runs for authenticated uploaders with `upload_files` after the native
-  upload handler has checked the request.
-  PNG and WebP animation headers are checked before decoding. GIF and other
-  formats, images with unavailable editors, and existing attachments are
-  left unchanged by this module. WordPress reports upload success, the new
-  dimensions and any resizing error through its normal upload flow.
+- **Image Upload Limit** adjusts the native WordPress scaling threshold for
+  new JPEG, static PNG and static WebP images uploaded or sideloaded by users
+  with the `upload_files` capability. WordPress creates the scaled attachment
+  copy and retains the original upload. PNG scaling depends on the WordPress
+  version. The module checks PNG and WebP animation headers before applying
+  its threshold.
 - **Demo Content Cleanup** compares the stock post, sample page and
   installation comment against their complete contents and other installer
   markers. The tab previews candidates and requires selections and explicit

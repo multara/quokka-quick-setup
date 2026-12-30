@@ -352,20 +352,16 @@ msgstr ""
 msgid "Some settings could not be saved. Review the current values before trying again."
 msgstr ""
 
-#: includes/class-imageuploadlimit.php:26
+#: includes/class-imageuploadlimit.php:33
 msgid "Image Upload Limit"
 msgstr ""
 
-#: includes/class-imageuploadlimit.php:27
-msgid "Resize new JPEG, static PNG and static WebP uploads to a maximum width while keeping their proportions. Existing files, animations and other formats are kept as they are."
+#: includes/class-imageuploadlimit.php:34
+msgid "Apply a maximum width to the full-size copy of new JPEG, static PNG and static WebP uploads when WordPress supports scaling the format. WordPress keeps the original file."
 msgstr ""
 
-#: includes/class-imageuploadlimit.php:30
+#: includes/class-imageuploadlimit.php:37
 msgid "Maximum width in pixels"
-msgstr ""
-
-#: includes/class-imageuploadlimit.php:140
-msgid "This upload could not be resized to the configured maximum width."
 msgstr ""
 
 #: includes/class-limitpostrevisions.php:28

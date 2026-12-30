@@ -86,6 +86,34 @@ final class SettingsRepository {
 	}
 
 	/**
+	 * Validate a programmatic write while retaining previously stored add-on values.
+	 *
+	 * @param mixed $input    Proposed record.
+	 * @param mixed $previous Previously stored option.
+	 * @return mixed
+	 */
+	public function sanitize_record( mixed $input, mixed $previous ): mixed {
+		$record = is_array( $input ) ? SchemaMigrator::upgrade( $input ) : null;
+		if ( null === $record ) {
+			return $previous;
+		}
+
+		$old_values = SchemaMigrator::upgrade( $previous )['values'] ?? array();
+
+		foreach ( $record['values'] as $key => $value ) {
+			if ( array_key_exists( $key, $old_values ) && $old_values[ $key ] === $value ) {
+				continue;
+			}
+
+			if ( ! isset( $this->schema[ $key ] ) || ! self::matches_definition( $value, $this->schema[ $key ] ) ) {
+				return $previous;
+			}
+		}
+
+		return $record;
+	}
+
+	/**
 	 * Return a registered setting's type.
 	 *
 	 * @param string $key Setting ID.

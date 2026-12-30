@@ -9,10 +9,17 @@ namespace Quokka\Setup;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Resizes eligible images before WordPress creates attachment metadata. */
+/** Adjusts native WordPress scaling for eligible new uploads. */
 final class ImageUploadLimit implements ModuleInterface {
 
 	private const WIDTH = 'image_upload_max_width';
+
+	/**
+	 * New uploads handled in this request.
+	 *
+	 * @var array<string, true>
+	 */
+	private array $uploads = array();
 
 	/** Return the module ID. */
 	public function id(): string {
@@ -24,7 +31,7 @@ final class ImageUploadLimit implements ModuleInterface {
 		return array(
 			'section'     => 'utilities',
 			'label'       => __( 'Image Upload Limit', 'quokka-setup' ),
-			'description' => __( 'Resize new JPEG, static PNG and static WebP uploads to a maximum width while keeping their proportions. Existing files, animations and other formats are kept as they are.', 'quokka-setup' ),
+			'description' => __( 'Apply a maximum width to the full-size copy of new JPEG, static PNG and static WebP uploads when WordPress supports scaling the format. WordPress keeps the original file.', 'quokka-setup' ),
 			'fields'      => array(
 				self::WIDTH => array(
 					'label' => __( 'Maximum width in pixels', 'quokka-setup' ),
@@ -51,93 +58,71 @@ final class ImageUploadLimit implements ModuleInterface {
 	 */
 	public function register_hooks( SettingsRepository $settings ): void {
 		$width = $settings->all()[ self::WIDTH ];
+		add_filter( 'wp_handle_upload', array( $this, 'track_upload' ) );
 		add_filter(
-			'wp_handle_upload',
-			fn( array $upload ): array => current_user_can( 'upload_files' ) ? $this->resize( $upload, $width ) : $upload
+			'big_image_size_threshold',
+			fn( int|false $threshold, array $size, string $file ): int|false => $this->scaling_threshold( $threshold, $size, $file, $width ),
+			10,
+			3
 		);
 	}
 
 	/**
-	 * Resize a newly uploaded file, retaining the pathname chosen by WordPress.
+	 * Track new uploads and sideloads without changing the native upload result.
 	 *
 	 * @param array $upload Native upload result.
-	 * @param int   $width  Maximum width.
 	 * @return array
 	 */
-	public function resize( array $upload, int $width ): array {
-		$file = $upload['file'] ?? '';
-		$mime = $upload['type'] ?? '';
-
-		if ( ! empty( $upload['error'] ) || ! $file || $width < 1 || ! in_array( $mime, array( 'image/jpeg', 'image/png', 'image/webp' ), true ) ) {
-			return $upload;
+	public function track_upload( array $upload ): array {
+		if (
+			empty( $upload['error'] ) && ! empty( $upload['file'] )
+			&& in_array( $upload['type'] ?? '', array( 'image/jpeg', 'image/png', 'image/webp' ), true )
+			&& current_user_can( 'upload_files' )
+		) {
+			$this->uploads[ $upload['file'] ] = true;
 		}
 
-		$size = wp_getimagesize( $file );
-
-		if ( ! $size || $size['mime'] !== $mime || ! $this->is_static( $file, $mime ) || ! wp_image_editor_supports( array( 'mime_type' => $mime ) ) ) {
-			return $upload;
-		}
-
-		$rotate = false;
-		if ( 'image/jpeg' === $mime ) {
-			require_once ABSPATH . 'wp-admin/includes/image.php';
-			$metadata = wp_read_image_metadata( $file );
-			$rotate   = (int) ( $metadata['orientation'] ?? 1 ) > 1;
-		}
-
-		if ( ( $rotate ? max( $size[0], $size[1] ) : $size[0] ) <= $width ) {
-			return $upload;
-		}
-
-		$editor = wp_get_image_editor( $file, array( 'mime_type' => $mime ) );
-
-		if ( is_wp_error( $editor ) || ( $rotate && is_wp_error( $editor->maybe_exif_rotate() ) ) ) {
-			return $this->upload_error( $file );
-		}
-
-		$dimensions = $editor->get_size();
-		if ( $dimensions['width'] <= $width ) {
-			return $upload;
-		}
-		if ( is_wp_error( $editor->resize( $width, null ) ) ) {
-			return $this->upload_error( $file );
-		}
-
-		$temp = wp_tempnam( basename( $file ), dirname( $file ) );
-		if ( ! $temp ) {
-			return $this->upload_error( $file );
-		}
-
-		$saved = $editor->save( $temp, $mime );
-		$path  = ! is_wp_error( $saved ) ? $saved['path'] : '';
-		$mode  = fileperms( $file );
-
-		if ( $path && $mode ) {
-			chmod( $path, $mode & 0777 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Preserve the native upload permissions before atomic replacement.
-		}
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Replace the new upload atomically within its local directory.
-		$done = $path && $saved['mime-type'] === $mime && $saved['width'] <= $width && rename( $path, $file );
-
-		foreach ( array_unique( array( $temp, $path ) ) as $temporary ) {
-			if ( $temporary && $file !== $temporary && is_file( $temporary ) ) {
-				wp_delete_file( $temporary );
-			}
-		}
-
-		return $done ? $upload : $this->upload_error( $file );
+		return $upload;
 	}
 
 	/**
-	 * Return a native upload error and discard only the failed new upload.
+	 * Convert the configured width to the longest-side threshold used by core.
 	 *
-	 * @param string $file Newly uploaded pathname.
-	 * @return array
+	 * @param int|false $threshold Current WordPress threshold.
+	 * @param array     $size      Original image dimensions and MIME type.
+	 * @param string    $file      Original image path.
+	 * @param int       $width     Maximum displayed width.
+	 * @return int|false
 	 */
-	private function upload_error( string $file ): array {
-		wp_delete_file( $file );
+	private function scaling_threshold( int|false $threshold, array $size, string $file, int $width ): int|false {
+		if ( ! isset( $this->uploads[ $file ] ) ) {
+			return $threshold;
+		}
 
-		return array( 'error' => __( 'This upload could not be resized to the configured maximum width.', 'quokka-setup' ) );
+		unset( $this->uploads[ $file ] );
+
+		$mime = $size['mime'];
+		if ( ! $this->is_static( $file, $mime ) ) {
+			return $threshold;
+		}
+
+		$display_width = $size[0];
+		$longest_side  = max( $size[0], $size[1] );
+
+		if ( 'image/jpeg' === $mime && $longest_side > $width && $size[0] !== $size[1] ) {
+			$metadata = wp_read_image_metadata( $file );
+			if ( in_array( (int) ( $metadata['orientation'] ?? 1 ), array( 5, 6, 7, 8 ), true ) ) {
+				$display_width = $size[1];
+			}
+		}
+
+		if ( $display_width <= $width ) {
+			return $threshold;
+		}
+
+		$width_threshold = (int) floor( $longest_side * $width / $display_width );
+
+		return $threshold > 0 ? min( $threshold, $width_threshold ) : $width_threshold;
 	}
 
 	/**

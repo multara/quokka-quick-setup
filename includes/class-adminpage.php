@@ -23,6 +23,13 @@ final class AdminPage {
 	private string|false $screen_hook = false;
 
 	/**
+	 * Whether the next setting value comes from the verified admin form.
+	 *
+	 * @var bool
+	 */
+	private bool $form_submission = false;
+
+	/**
 	 * Connect the page to the shared settings and modules.
 	 *
 	 * @param SettingsRepository $settings    Settings repository.
@@ -50,7 +57,14 @@ final class AdminPage {
 
 	/** Register the existing option with the Settings API. */
 	public function register_settings(): void {
-		register_setting( self::GROUP, SettingsRepository::OPTION, array( 'type' => 'array' ) );
+		register_setting(
+			self::GROUP,
+			SettingsRepository::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_settings' ),
+			)
+		);
 	}
 
 	/**
@@ -110,8 +124,26 @@ final class AdminPage {
 
 		if ( 'options.php' === $pagenow && self::GROUP . '-options' === $action && $result && current_user_can( 'manage_options' ) ) {
 			self::require_post();
-			add_filter( 'pre_update_option_' . SettingsRepository::OPTION, array( $this, 'merge_submission' ), 10, 2 );
+			$this->form_submission = true;
 		}
+	}
+
+	/**
+	 * Sanitize submissions and versioned records passed to the Settings API.
+	 *
+	 * @param mixed $input New option value.
+	 * @return mixed
+	 */
+	public function sanitize_settings( mixed $input ): mixed {
+		$previous = get_option( SettingsRepository::OPTION );
+
+		if ( $this->form_submission ) {
+			// WordPress can sanitize again when creating an option for the first time.
+			$this->form_submission = false;
+			return $this->merge_submission( $input, $previous );
+		}
+
+		return $this->settings->sanitize_record( $input, $previous );
 	}
 
 	/**
@@ -121,9 +153,7 @@ final class AdminPage {
 	 * @param mixed $previous Previous option value.
 	 * @return mixed
 	 */
-	public function merge_submission( mixed $input, mixed $previous ): mixed {
-		remove_filter( 'pre_update_option_' . SettingsRepository::OPTION, array( $this, 'merge_submission' ) );
-
+	private function merge_submission( mixed $input, mixed $previous ): mixed {
 		$view   = new AdminSections( $this->modules, $this->settings );
 		$fields = is_array( $input ) && is_string( $input['section'] ?? null ) ? $view->fields( $input['section'] ) : array();
 		$patch  = is_array( $input ) ? ( $input['values'] ?? null ) : null;

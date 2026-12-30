@@ -42,7 +42,7 @@ Yes. Review the current values and select only the settings you want to change. 
 
 = What happens when I deactivate or delete Quokka? =
 
-Deactivation stops the modules and keeps their settings. Before deleting the plugin, enable the removal option in Cleanup if you want Quokka to remove its saved settings. Committed WordPress changes, such as site identity and permalinks, remain in WordPress when you deactivate or delete Quokka. Demo items moved to Trash can be restored while they are still there. Resized uploads and revisions already pruned by WordPress cannot be restored by deactivation.
+Deactivation stops the modules and keeps their settings. Before deleting the plugin, enable the removal option in Cleanup if you want Quokka to remove its saved settings. Committed WordPress changes, such as site identity and permalinks, remain in WordPress when you deactivate or delete Quokka. Demo items moved to Trash can be restored while they are still there. WordPress keeps the original image when it creates a scaled attachment copy. Scaled copies stay attached after deactivation. Revisions already pruned by WordPress stay deleted.
 
 = Does Quokka support Multisite? =
 
